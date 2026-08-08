@@ -1,0 +1,36 @@
+{
+  "efb5e": {
+    "meta": {
+      "title": "English File Beginner - 5th Edition"
+    },
+    "usuarios": [
+      {
+        "email": "teste@mail.com",
+        "role": "teacher"
+      },
+      {
+        "email": "ixmawel@gmail.com",
+        "role": "student"
+      },
+      {
+        "email": "jefrix.arias@tecnacional.edu.ni",
+        "role": "teacher"
+      }
+    ]
+  },
+  "aef14e": {
+    "meta": {
+      "title": "American English File 1 - 4th Edition"
+    },
+    "usuarios": [
+      {
+        "email": "ixmawel@gmail.com",
+        "role": "teacher"
+      },
+      {
+        "email": "jefrix.arias@tecnacional.edu.ni",
+        "role": "teacher"
+      }
+    ]
+  }
+}
