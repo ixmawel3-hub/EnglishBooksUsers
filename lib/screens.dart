@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
 
 import 'models.dart';
 import 'store.dart';
@@ -50,9 +52,24 @@ class _BookListScreenState extends State<BookListScreen> {
                   allowedExtensions: ['json'],
                 );
                 if (result == null) return;
-                final path = result.files.single.path;
-                if (path == null) return;
-                await store.loadFromFilePath(path);
+                // On Flutter web `result.files.single.path` is null. Read bytes instead.
+                if (kIsWeb) {
+                  final bytes = result.files.single.bytes;
+                  if (bytes == null) return;
+                  final body = utf8.decode(bytes);
+                  try {
+                    final decoded = json.decode(body);
+                    if (decoded is Map<String, dynamic>) {
+                      store.loadFromMap(Map<String, dynamic>.from(decoded));
+                    }
+                  } catch (e) {
+                    // ignore JSON errors here, the store exposes lastError if needed
+                  }
+                } else {
+                  final path = result.files.single.path;
+                  if (path == null) return;
+                  await store.loadFromFilePath(path);
+                }
               },
             ),
           PopupMenuButton<String>(
