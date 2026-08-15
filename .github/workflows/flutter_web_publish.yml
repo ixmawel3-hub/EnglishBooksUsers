@@ -39,4 +39,4 @@ jobs:
         with:
           branch: gh-pages
           folder: build/web
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GH_PAGES_TOKEN }}
